@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAL Recruitment Result 2024-25</title>
+    <style>
+        /* CSS Reset & Basic Style */
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f7f6; }
+        
+        /* HAL Header */
+        header {
+            background-color: #00529b; /* HAL Official Blue */
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 5px solid #ffcc00; /* HAL Yellow */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 { margin: 0; font-size: 24px; text-transform: uppercase; letter-spacing: 1px; }
+        header p { margin: 5px 0 0; font-size: 14px; opacity: 0.9; }
+
+        /* Main Container */
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 50px auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+
+        /* Login Section */
+        .login-box { padding: 30px; }
+        .login-header { text-align: center; margin-bottom: 20px; color: #333; }
+        
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #555; }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; 
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #00529b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover { background-color: #003d73; }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Result Section */
+        .result-box { display: none; padding: 20px; }
+        
+        .status-header {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            text-align: center;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            border: 1px solid #c3e6cb;
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        td { padding: 12px; border-bottom: 1px solid #eee; }
+        td:first-child { font-weight: bold; color: #555; width: 40%; }
+        
+        .highlight-desig {
+            color: #d9534f; /* Red Highlight */
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .location-text {
+            color: #00529b;
+            font-weight: bold;
+        }
+
+        footer { text-align: center; margin-top: 40px; color: #888; font-size: 12px; padding-bottom: 20px; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Hindustan Aeronautics Limited</h1>
+        <p>Human Resource Department - Recruitment Portal</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Input Form -->
+        <div id="loginSection" class="login-box">
+            <h2 class="login-header">View Selection Status</h2>
+            
+            <form onsubmit="event.preventDefault(); validateCandidate();">
+                <label>Candidate Name (पूरा नाम)</label>
+                <input type="text" id="cName" placeholder="Enter Full Name" required autocomplete="off">
+
+                <label>Date of Birth (DD/MM/YYYY)</label>
+                <input type="text" id="cDob" placeholder="DD/MM/YYYY" required autocomplete="off">
+
+                <button type="submit">Check Result</button>
+            </form>
+            
+            <p id="errorMsg" class="error">Invalid Credentials! Please check Name or DOB.</p>
+        </div>
+
+        <!-- Result Display -->
+        <div id="resultSection" class="result-box">
+            <div class="status-header">
+                ✔ Provisionally Shortlisted
+            </div>
+
+            <table>
+                <tr>
+                    <td>Application No:</td>
+                    <td>HAL/MUM/2025/802</td>
+                </tr>
+                <tr>
+                    <td>Candidate Name:</td>
+                    <td>Sachin Shivaji Kachare</td>
+                </tr>
+                <tr>
+                    <td>Date of Birth:</td>
+                    <td>12/04/2000</td>
+                </tr>
+                <tr>
+                    <td>Selected Designation:</td>
+                    <td class="highlight-desig">Training Management</td>
+                </tr>
+                <tr>
+                    <td>Reporting Location:</td>
+                    <td class="location-text">HAL Complex, Mumbai</td>
+                </tr>
+            </table>
+
+            <br>
+            <button onclick="window.print()" style="background-color: #28a745;">Print Offer Letter</button>
+            <br><br>
+            <a href="javascript:location.reload()" style="display:block; text-align:center; text-decoration:none; color:#666;">Back to Search</a>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2024-2025 Hindustan Aeronautics Limited. All rights reserved.<br>
+        Nasik | Bangalore | Mumbai | Koraput
+    </footer>
+
+    <script>
+        function validateCandidate() {
+            // Getting Input Values
+            var nameInput = document.getElementById("cName").value;
+            var dobInput = document.getElementById("cDob").value;
+            
+            // Cleaning Input (Removing extra spaces & making lowercase)
+            var cleanName = nameInput.trim().toLowerCase();
+            var cleanDob = dobInput.trim();
+
+            // Expected Credentials
+            var correctName = "sachin shivaji kachare";
+            var correctDob = "12/04/2000";
+
+            // Matching Logic
+            if (cleanName === correctName && cleanDob === correctDob) {
+                // Show Result
+                document.getElementById("loginSection").style.display = "none";
+                document.getElementById("resultSection").style.display = "block";
+                document.getElementById("errorMsg").style.display = "none";
+            } else {
+                // Show Error
+                document.getElementById("errorMsg").style.display = "block";
+            }
+        }
+    </script>
+
+</body>
+</html>
